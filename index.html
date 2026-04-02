@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>$GIVECOIN - Charity Vote</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Work+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Geist+Mono:wght@300;400;500&display=swap');
+:root{--bg:#07070f;--surface:#0d0d1e;--card:#111126;--cardhi:#141432;--border:#1c1c38;--borderhi:#2a2a4a;--accent:#10b981;--accentd:#059669;--gold:#f59e0b;--silver:#94a3b8;--bronze:#b45309;--txt:#f1f5f9;--mid:#94a3b8;--dim:#475569;--radius:14px;--radiusLG:20px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Work Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;top:-300px;left:-200px;width:900px;height:900px;background:radial-gradient(ellipse,rgba(16,185,129,.07) 0%,transparent 65%);pointer-events:none;z-index:0}
+.page{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 20px 120px}
+nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0 20px;border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Geist Mono',monospace;font-size:.8rem;letter-spacing:.15em;color:var(--accent);display:flex;align-items:center;gap:9px}
+.nav-logo::before{content:'';display:block;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);animation:blink 2.4s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+.nav-tag{font-family:'Geist Mono',monospace;font-size:.7rem;letter-spacing:.1em;color:var(--dim)}
+.hero{padding:72px 0 56px;border-bottom:1px solid var(--border)}
+.hero-eyebrow{font-family:'Geist Mono',monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:20px}
+.hero h1{font-family:'Bricolage Grotesque',sans-serif;font-size:clamp(2.8rem,7vw,4.8rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero-sub{font-size:1.05rem;font-weight:300;color:var(--mid);line-height:1.75;max-width:520px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:32px 0;border-bottom:1px solid var(--border)}
+.stat{padding:20px 20px 16px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius)}
+.stat-n{font-family:'Bricolage Grotesque',sans-serif;font-size:2rem;font-weight:700;color:var(--accent);line-height:1;margin-bottom:6px}
+.stat-l{font-family:'Geist Mono',monospace;font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim)}
+.about{padding:40px 0;border-bottom:1px solid var(--border)}
+.section-label{font-family:'Geist Mono',monospace;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);margin-bottom:20px;display:flex;align-items:center;gap:12px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radiusLG);overflow:hidden}
+.about-top-bar{height:2px;background:linear-gradient(90deg,var(--accent) 0%,rgba(16,185,129,.2) 60%,transparent 100%)}
+.about-inner{padding:32px 36px}
+.about-title{font-family:'Bricolage Grotesque',sans-serif;font-size:1.35rem;font-weight:700;letter-spacing:-.01em;margin-bottom:16px;color:var(--txt)}
+.about-body{font-size:.975rem;font-weight:300;color:var(--mid);line-height:1.8}
+.about-body strong{color:var(--txt);font-weight:500}
+.about-pillars{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.pillar{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:7px 14px;font-family:'Geist Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mid)}
+.pillar-dot{width:5px;height:5px;border-radius:50%;background:var(--accent);flex-shrink:0}
+.leaderboard-section{padding:40px 0;border-bottom:1px solid var(--border)}
+.board{display:flex;flex-direction:column;gap:8px}
+.entry{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px 14px;position:relative;transition:border-color .2s,background .2s;overflow:hidden}
+.entry:hover{border-color:var(--borderhi)}
+.entry.r1{background:var(--cardhi);border-color:#2a2010}
+.entry.r1::before{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:var(--gold)}
+.entry-row{display:flex;align-items:flex-start;gap:14px;margin-bottom:12px}
+.rank-pill{flex-shrink:0;width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:'Geist Mono',monospace;font-size:.78rem;font-weight:500}
+.rp-1{background:rgba(245,158,11,.1);color:var(--gold)}.rp-2{background:rgba(148,163,184,.08);color:var(--silver)}.rp-3{background:rgba(180,83,9,.1);color:var(--bronze)}.rp-x{background:var(--surface);color:var(--dim)}
+.entry-info{flex:1;min-width:0}
+.entry-name{font-weight:600;font-size:.975rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.entry-votes{font-family:'Geist Mono',monospace;font-size:.72rem;color:var(--dim)}
+.entry-action{flex-shrink:0;align-self:center}
+.btn-vote{font-family:'Work Sans',sans-serif;font-weight:600;font-size:.82rem;padding:8px 18px;border-radius:9px;border:1px solid var(--accent);background:rgba(16,185,129,.08);color:var(--accent);cursor:pointer;transition:background .15s,transform .1s;white-space:nowrap}
+.btn-vote:hover{background:rgba(16,185,129,.16)}.btn-vote:active{transform:scale(.96)}
+.btn-vote:disabled{border-color:var(--border);background:transparent;color:var(--dim);cursor:not-allowed;transform:none}
+.chip-voted{display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.2);border-radius:9px;padding:8px 14px;font-size:.8rem;font-weight:500;color:var(--accent);white-space:nowrap}
+.chip-leading{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.18);border-radius:9px;padding:8px 14px;font-size:.8rem;font-weight:500;color:var(--gold);white-space:nowrap}
+.prog{background:var(--surface);border-radius:999px;height:3px;overflow:hidden;margin-bottom:8px}
+.prog-fill{height:100%;border-radius:999px;background:var(--accent);transition:width .6s cubic-bezier(.23,1,.32,1)}
+.r1 .prog-fill{background:var(--gold)}
+.prog-foot{display:flex;justify-content:space-between;align-items:center}
+.prog-pct{font-family:'Geist Mono',monospace;font-size:.68rem;color:var(--dim)}
+.nominate-section{padding:40px 0}
+.alerts{margin-bottom:16px;display:flex;flex-direction:column;gap:8px}
+.alert{display:flex;align-items:flex-start;gap:10px;border-radius:10px;padding:11px 14px;font-size:.85rem;font-weight:400;line-height:1.5}
+.a-green{background:rgba(16,185,129,.07);border:1px solid rgba(16,185,129,.18);color:var(--accent)}
+.a-amber{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.18);color:var(--gold)}
+.alert strong{font-weight:600}
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radiusLG);padding:28px 28px 24px}
+.form-label{font-family:'Geist Mono',monospace;font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;color:var(--dim);display:block;margin-bottom:10px}
+.field-row{display:flex;gap:9px;flex-wrap:wrap}
+.field-row input{flex:1;min-width:200px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;color:var(--txt);font-size:.93rem;font-family:'Work Sans',sans-serif;outline:none;transition:border-color .2s}
+.field-row input::placeholder{color:var(--dim)}.field-row input:focus{border-color:rgba(16,185,129,.5)}.field-row input:disabled{opacity:.35;cursor:not-allowed}
+.btn-add{font-family:'Work Sans',sans-serif;font-weight:600;font-size:.9rem;padding:12px 22px;border-radius:10px;border:none;background:var(--accent);color:#000;cursor:pointer;transition:opacity .15s,transform .1s;white-space:nowrap}
+.btn-add:hover{opacity:.88}.btn-add:active{transform:scale(.97)}.btn-add:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.form-hint{margin-top:12px;font-family:'Geist Mono',monospace;font-size:.68rem;letter-spacing:.08em;color:var(--dim)}
+.form-hint span{color:var(--borderhi)}
+#vote-alert{margin-bottom:16px}
+.empty{text-align:center;padding:56px 20px;background:var(--card);border:1px dashed var(--border);border-radius:var(--radiusLG)}
+.empty p{font-size:.9rem;font-weight:300;color:var(--dim);line-height:1.7}
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(90px);background:var(--cardhi);border:1px solid var(--borderhi);color:var(--txt);padding:12px 20px;border-radius:12px;font-size:.85rem;box-shadow:0 24px 64px rgba(0,0,0,.6);z-index:999;transition:transform .32s cubic-bezier(.34,1.56,.64,1);white-space:nowrap}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#confetti-c{position:fixed;inset:0;pointer-events:none;z-index:998}
+footer{padding:32px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.footer-left{font-family:'Geist Mono',monospace;font-size:.68rem;letter-spacing:.12em;color:var(--dim)}
+.footer-right{font-family:'Work Sans',sans-serif;font-style:italic;font-weight:300;font-size:.78rem;color:var(--border)}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px}
+@media(max-width:500px){.about-inner{padding:24px 20px}.stats{gap:8px}.stat-n{font-size:1.6rem}.entry-name{font-size:.9rem}footer{flex-direction:column;gap:4px}}
+</style></head><body>
+<canvas id="confetti-c"></canvas><div id="toast"></div>
+<div class="page">
+<nav><div class="nav-logo">$GIVECOIN</div><div class="nav-tag">CHARITY VOTE - LIVE</div></nav>
+<section class="hero"><div class="hero-eyebrow">Community Governance</div><h1>Where should<br/>the <em>funds go?</em></h1><p class="hero-sub">Nominate a charity, cast your vote. One vote per person - the top charity receives the funds.</p></section>
+<div class="stats"><div class="stat"><div class="stat-n" id="s-votes">0</div><div class="stat-l">Total Votes</div></div><div class="stat"><div class="stat-n" id="s-charities">0</div><div class="stat-l">Nominated</div></div><div class="stat"><div class="stat-n" id="s-lead" style="font-size:1.1rem;padding-top:.3rem">-</div><div class="stat-l">Currently Leading</div></div></div>
+<section class="about"><div class="section-label">About this project</div><div class="about-card"><div class="about-top-bar"></div><div class="about-inner"><div class="about-title">Welcome to [Title Coming Soon]</div><p class="about-body">This is <strong>a coin with a real purpose</strong>, where every buy helps someone in need. On this website you can <strong>vote for where the creator fees should go</strong>, and once buys start coming in we will donate to the top ones. You can also <strong>suggest where we should donate</strong>, and if you get enough votes, you may win and we will donate there.</p><div class="about-pillars"><div class="pillar"><div class="pillar-dot"></div>Real Purpose</div><div class="pillar"><div class="pillar-dot"></div>Community Votes</div><div class="pillar"><div class="pillar-dot"></div>We Donate</div></div></div></div></section>
+<section class="leaderboard-section"><div class="section-label">Leaderboard</div><div id="vote-alert"></div><div class="board" id="board"></div></section>
+<section class="nominate-section"><div class="section-label">Nominate a Charity</div><div id="nom-alert" class="alerts"></div><div class="form-card"><label class="form-label" for="ci">Charity name</label><div class="field-row"><input type="text" id="ci" placeholder="e.g. Medecins Sans Frontieres" maxlength="80"/><button class="btn-add" id="add-btn" onclick="addCharity()">+ Nominate</button></div><p class="form-hint">One nomination per person <span>-</span> One vote per person</p></div></section>
+<footer><div class="footer-left">$GIVECOIN - A coin with real purpose</div><div class="footer-right">civic luminism</div></footer>
+</div>
+<script>
+const SK='gvc4_charities',VK='gvc4_voted',CK='gvc4_created';
+let data=JSON.parse(localStorage.getItem(SK)||'null');
+let votedId=localStorage.getItem(VK)||null;
+let hasNom=localStorage.getItem(CK)==='1';
+if(!data){data=[{id:uid(),name:'Doctors Without Borders (MSF)',votes:0},{id:uid(),name:'Water.org',votes:0},{id:uid(),name:"St. Jude Children's Hospital",votes:0}];save()}
+function uid(){return Math.random().toString(36).slice(2,10)}
+function save(){localStorage.setItem(SK,JSON.stringify(data))}
+function addCharity(){var inp=document.getElementById('ci');var name=inp.value.trim();if(hasNom){toast('You have already used your nomination.');return}if(!name){toast('Enter a charity name.');return}if(data.some(function(c){return c.name.toLowerCase()===name.toLowerCase()})){toast('That charity is already listed.');return}data.push({id:uid(),name:name,votes:0});hasNom=true;localStorage.setItem(CK,'1');save();inp.value='';render();toast('Charity nominated.')}
+function vote(id){if(votedId){toast('Your vote is already locked in.');return}var c=data.find(function(c){return c.id===id});if(!c)return;c.votes++;votedId=id;localStorage.setItem(VK,id);save();render();confetti();toast('Vote cast for '+c.name+'.')}
+function render(){var total=data.reduce(function(s,c){return s+c.votes},0);var sorted=[...data].sort(function(a,b){return b.votes-a.votes||a.name.localeCompare(b.name)});document.getElementById('s-votes').textContent=total;document.getElementById('s-charities').textContent=data.length;var lead=sorted[0];var leadEl=document.getElementById('s-lead');if(lead&&lead.votes>0){leadEl.style.fontSize='';leadEl.textContent=lead.name.split(' ').slice(0,2).join(' ')}else{leadEl.textContent='-'}var nomAlert=document.getElementById('nom-alert');var addBtn=document.getElementById('add-btn');var ci=document.getElementById('ci');if(hasNom){nomAlert.innerHTML='<div class="alert a-amber"><span>!</span><span>You have used your one nomination.</span></div>';addBtn.disabled=ci.disabled=true}else{nomAlert.innerHTML='';addBtn.disabled=ci.disabled=false}var va=document.getElementById('vote-alert');if(votedId){var mine=data.find(function(c){return c.id===votedId});va.innerHTML='<div class="alert a-green"><span>v</span><span>You voted for <strong>'+esc(mine?mine.name:'a charity')+'</strong>. Locked in.</span></div>'}else{va.innerHTML='<div class="alert a-amber"><span>v</span><span>Choose the charity you believe in most. One vote only.</span></div>'}var board=document.getElementById('board');if(!data.length){board.innerHTML='<div class="empty"><p>No charities yet. Be the first to nominate one below.</p></div>';return}board.innerHTML=sorted.map(function(c,i){var pct=total>0?(c.votes/total*100).toFixed(1):'0.0';var fillW=total>0?Math.round(c.votes/total*100):0;var isMe=votedId===c.id;var isTop=i===0&&c.votes>0;var rpCls=i===0?'rp-1':i===1?'rp-2':i===2?'rp-3':'rp-x';var rLabel=i===0?'#1':i===1?'#2':i===2?'#3':'#'+(i+1);var action=isMe?'<span class="chip-voted">Your Vote</span>':isTop&&votedId?'<span class="chip-leading">Leading</span>':'<button class="btn-vote" onclick="vote(''+c.id+'')"'+(votedId?' disabled':'')+'>Vote</button>';return'<div class="entry'+(i===0?' r1':'')+'"><div class="entry-row"><div class="rank-pill '+rpCls+'">'+rLabel+'</div><div class="entry-info"><div class="entry-name">'+esc(c.name)+'</div><div class="entry-votes">'+c.votes+' vote'+(c.votes!==1?'s':'')+'</div></div><div class="entry-action">'+action+'</div></div><div class="prog"><div class="prog-fill" style="width:'+fillW+'%"></div></div><div class="prog-foot"><span class="prog-pct">'+pct+'% of votes</span></div></div>'}).join('')}
+function esc(s){return String(s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+var tt;function toast(msg){var el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('show')},2800)}
+function confetti(){var cv=document.getElementById('confetti-c');var cx=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;var cols=['#10b981','#f59e0b','#f1f5f9','#6366f1','#ec4899'];var ps=Array.from({length:90},function(){return{x:Math.random()*cv.width,y:Math.random()*-160-10,w:Math.random()*9+4,h:Math.random()*5+2,d:Math.random()*2.5+1.2,c:cols[Math.floor(Math.random()*cols.length)],a:Math.random()*Math.PI*2,av:(Math.random()*.16-.08),sx:Math.sin(Math.random()*6)*.6}});var f=0;function draw(){cx.clearRect(0,0,cv.width,cv.height);ps.forEach(function(p){p.y+=p.d;p.x+=p.sx;p.a+=p.av;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=Math.max(0,1-p.y/cv.height*.8);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});f++;if(f<200)requestAnimationFrame(draw);else cx.clearRect(0,0,cv.width,cv.height)}draw()}
+document.getElementById('ci').addEventListener('keydown',function(e){if(e.key==='Enter')addCharity()});
+render();
+</script></body></html>
