@@ -102,7 +102,7 @@ const SK='gvc4_charities',VK='gvc4_voted',CK='gvc4_created';
 let data=JSON.parse(localStorage.getItem(SK)||'null');
 let votedId=localStorage.getItem(VK)||null;
 let hasNom=localStorage.getItem(CK)==='1';
-if(!data){data=[{id:uid(),name:'Doctors Without Borders (MSF)',votes:0},{id:uid(),name:'Water.org',votes:0},{id:uid(),name:"St. Jude Children's Hospital",votes:0}];save()}
+if(!data){data=[{id:uid(),name:'UNICEF Crypto Fund',votes:0},{id:uid(),name:'GiveDirectly',votes:0},{id:uid(),name:'Electronic Frontier Foundation',votes:0},{id:uid(),name:'The Water Project',votes:0},{id:uid(),name:'Save the Children',votes:0}];save()}
 function uid(){return Math.random().toString(36).slice(2,10)}
 function save(){localStorage.setItem(SK,JSON.stringify(data))}
 function addCharity(){var inp=document.getElementById('ci');var name=inp.value.trim();if(hasNom){toast('You have already used your nomination.');return}if(!name){toast('Enter a charity name.');return}if(data.some(function(c){return c.name.toLowerCase()===name.toLowerCase()})){toast('That charity is already listed.');return}data.push({id:uid(),name:name,votes:0});hasNom=true;localStorage.setItem(CK,'1');save();inp.value='';render();toast('Charity nominated.')}
